@@ -45,6 +45,8 @@
             --text-muted: #94a3b8;
             --accent: #8b5cf6;
             --border: rgba(255, 255, 255, 0.1);
+            --aero-cyan: #14a3a8;
+            --aero-cyan-bright: #00b4b8;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -118,9 +120,13 @@
         .nav-links a:hover { color: var(--accent); }
 
         /* HERO TYPING EFFECT */
+        #about {
+            padding: 0 0 8rem 0;
+        }
+
         .hero {
-            padding: 6rem 0 10rem 0;
-            min-height: 60vh;
+            padding: 6rem 0 6rem 0;
+            min-height: 55vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -180,6 +186,165 @@
 
         @keyframes fadeUp {
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fpv-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 2.35rem;
+            align-items: center;
+            padding: 2.6rem 2.75rem;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 12% 20%, rgba(20, 163, 168, 0.13) 0%, transparent 52%),
+                linear-gradient(145deg, rgba(20, 26, 38, 0.92) 0%, rgba(13, 16, 25, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .fpv-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 180, 184, 0.28);
+            box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.68), 0 0 42px -12px rgba(0, 180, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+
+        .fpv-logo-badge {
+            width: 180px;
+            height: 180px;
+            border-radius: 22px;
+            background: radial-gradient(circle at 50% 36%, rgba(0, 180, 184, 0.16) 0%, rgba(10, 13, 21, 0.94) 74%);
+            border: 1px solid rgba(20, 163, 168, 0.24);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 32px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.15rem;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+        }
+
+        .fpv-card:hover .fpv-logo-badge {
+            border-color: rgba(0, 180, 184, 0.42);
+            transform: scale(1.02);
+        }
+
+        .fpv-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 6px 16px rgba(0, 180, 184, 0.18));
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fpv-card:hover .fpv-logo-badge img {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .fpv-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            min-width: 0;
+        }
+
+        .fpv-title {
+            font-size: clamp(1.3rem, 2vw, 1.55rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+
+        .fpv-brand {
+            color: var(--aero-cyan-bright);
+            font-weight: 600;
+        }
+
+        .fpv-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .fpv-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.1rem;
+        }
+
+        .fpv-tag {
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #cbd5e1;
+            background: rgba(20, 163, 168, 0.08);
+            border: 1px solid rgba(20, 163, 168, 0.24);
+            padding: 0.34rem 0.78rem;
+            border-radius: 100px;
+            transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .fpv-tag:hover {
+            color: #ffffff;
+            background: rgba(0, 180, 184, 0.16);
+            border-color: var(--aero-cyan-bright);
+            transform: translateY(-1px);
+        }
+
+        .fpv-tag-accent {
+            color: var(--aero-cyan-bright);
+            border-color: rgba(0, 180, 184, 0.38);
+            background: rgba(0, 180, 184, 0.11);
+        }
+
+        .fpv-actions {
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .fpv-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.65rem 1.25rem;
+            border-radius: 100px;
+            background: rgba(20, 163, 168, 0.12);
+            border: 1px solid rgba(0, 180, 184, 0.34);
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fpv-cta svg {
+            width: 17px;
+            height: 17px;
+            color: var(--aero-cyan-bright);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .fpv-cta .fpv-cta-arrow {
+            width: 15px;
+            height: 15px;
+            opacity: 0.8;
+        }
+
+        .fpv-cta:hover {
+            background: rgba(0, 180, 184, 0.22);
+            border-color: var(--aero-cyan-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -8px rgba(0, 180, 184, 0.36);
+        }
+
+        .fpv-cta:hover .fpv-cta-arrow {
+            opacity: 1;
+            transform: translate(2px, -2px);
         }
 
         /* SECTION STYLES */
@@ -408,16 +573,42 @@
         }
         .mobile-nav a:hover, .mobile-nav a:active { color: var(--accent); }
 
+        @media (max-width: 860px) {
+            .fpv-card {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+                padding: 2.25rem 2rem;
+            }
+            .fpv-logo-badge {
+                width: 132px;
+                height: 132px;
+                padding: 0.9rem;
+                border-radius: 18px;
+            }
+        }
+
         @media (max-width: 768px) {
+            body { padding-bottom: 5rem; }
             .container { padding: 0 1.5rem; }
             header { padding: 1.5rem 0; margin-bottom: 2rem; }
             .logo { height: 40px; }
             .nav-links { display: none; }
             .mobile-nav { display: flex; align-items: center; justify-content: center; }
             
-            .hero { padding: 3rem 0 5rem 0; min-height: auto; }
+            #about { padding: 0 0 5rem 0; }
+            .hero { padding: 3rem 0 3.5rem 0; min-height: auto; }
             .hero h1 { font-size: 2.2rem; margin-bottom: 1.5rem; min-height: 4em; letter-spacing: -1px; }
             .hero p { font-size: 1.1rem; }
+
+            .fpv-card {
+                padding: 1.75rem 1.4rem;
+                border-radius: 20px;
+                gap: 1.4rem;
+            }
+            .fpv-description {
+                font-size: 0.96rem;
+                line-height: 1.7;
+            }
             
             section { padding: 3rem 0 5rem 0; }
             .section-title { font-size: 1.2rem; margin-bottom: 2.5rem; }
@@ -431,6 +622,19 @@
             .process-item { padding-bottom: 3rem; padding-left: 50px; }
             .process-content h3 { font-size: 1.3rem; }
             .process-content p { font-size: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .fpv-actions { width: 100%; }
+            .fpv-cta {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+                gap: 0.5rem;
+                padding: 0.68rem 0.9rem;
+                font-size: 0.8rem;
+                border-radius: 14px;
+            }
         }
     </style>
 </head>
@@ -465,12 +669,45 @@
         </header>
 
         <!-- HERO -->
-        <section id="about" class="hero">
-            <div class="hero-static">Creative Developer</div>
-            <h1>
-                <span id="typed-text"></span><span class="cursor"></span>
-            </h1>
-            <p>Specjalizuję się w tworzeniu nowoczesnych aplikacji internetowych oraz kompleksowych rozwiązań backendowych. Programowanie to dla mnie nie tylko czysty kod, ale sztuka rozwiązywania realnych problemów ze świetnym designem i perfekcyjnym SEO.</p>
+        <section id="about">
+            <div class="hero">
+                <div class="hero-static">Creative Developer</div>
+                <h1>
+                    <span id="typed-text"></span><span class="cursor"></span>
+                </h1>
+                <p>Specjalizuję się w tworzeniu nowoczesnych aplikacji internetowych oraz kompleksowych rozwiązań backendowych. Programowanie to dla mnie nie tylko czysty kod, ale sztuka rozwiązywania realnych problemów ze świetnym designem i perfekcyjnym SEO.</p>
+            </div>
+
+            <article id="fpv-section-card" class="fpv-card reveal">
+                <div class="fpv-logo-badge">
+                    <img src="assets/ws-aero-logo.png" alt="ws.aero — Loty FPV i wideo z powietrza" width="156" height="156" loading="lazy">
+                </div>
+                <div class="fpv-content">
+                    <h2 class="fpv-title">Poza kodem: Loty FPV &amp; Wideo z powietrza <span class="fpv-brand">(ws.aero)</span></h2>
+                    <p class="fpv-description">W wolnej chwili zamieniam klawiaturę na gogle FPV i kontroler. Latam dronem (DJI Avata 2), tworząc dynamiczne ujęcia z powietrza, realizując własne projekty wideo oraz łącząc pasję do lotnictwa z programowaniem — od budowy dedykowanych narzędzi wspomagających dobór filtrów ND i ekspozycji (D-Log M), po eksperymenty z wizją komputerową i detekcją obiektów w czasie rzeczywistym ze strumienia wideo.</p>
+                    <div class="fpv-tags">
+                        <span class="fpv-tag">FPV Pilot</span>
+                        <span class="fpv-tag">DJI Avata 2</span>
+                        <span class="fpv-tag">Aerial Cinematography</span>
+                        <span class="fpv-tag">Computer Vision</span>
+                        <span class="fpv-tag fpv-tag-accent">ws.aero</span>
+                    </div>
+                    <div class="fpv-actions">
+                        <a id="fpv-instagram-cta" href="https://instagram.com/wiktor.szelag" target="_blank" rel="noopener noreferrer" class="fpv-cta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                            </svg>
+                            <span>Zobacz ujęcia FPV (@wiktor.szelag)</span>
+                            <svg class="fpv-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
         </section>
 
         <!-- SKILLS -->
