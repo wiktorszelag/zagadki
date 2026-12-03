@@ -49,8 +49,10 @@
             --accent: #38bdf8;
             --accent-blue: #3b82f6;
             --accent-indigo: #6366f1;
+            /*
             --aero-cyan: #14a3a8;
             --aero-cyan-bright: #00b4b8;
+            */
             --border: rgba(255, 255, 255, 0.08);
             --border-hover: rgba(255, 255, 255, 0.16);
         }
@@ -90,8 +92,8 @@
         .scroll-progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--accent-blue), var(--aero-cyan-bright), #38bdf8);
-            box-shadow: 0 0 12px rgba(0, 180, 184, 0.65);
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent), #2dd4bf);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
             transition: width 0.08s linear;
         }
 
@@ -262,7 +264,7 @@
             bottom: 0;
             width: 100%;
             height: 1.5px;
-            background: linear-gradient(90deg, var(--accent-blue), var(--aero-cyan-bright));
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent));
             transform: scaleX(0);
             transform-origin: right;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -280,7 +282,7 @@
         }
 
         #about {
-            padding: 0 0 8rem 0;
+            padding: 0;
         }
 
         .hero {
@@ -314,7 +316,7 @@
 
         .hero-static {
             font-size: 0.92rem;
-            color: var(--aero-cyan-bright);
+            color: var(--accent);
             margin-bottom: 1.25rem;
             text-transform: uppercase;
             letter-spacing: 0.22em;
@@ -354,7 +356,7 @@
             width: 3px;
             height: 0.88em;
             vertical-align: -0.08em;
-            background: linear-gradient(180deg, var(--accent-blue), var(--aero-cyan-bright));
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent));
             margin-left: 6px;
             border-radius: 2px;
             animation: blink 1s step-end infinite;
@@ -488,7 +490,7 @@
             width: 3px;
             height: 6px;
             border-radius: 2px;
-            background: var(--aero-cyan-bright);
+            background: var(--accent);
             transform: translateX(-50%);
             animation: scrollWheel 1.9s infinite cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -526,6 +528,7 @@
             opacity: 1;
         }
 
+        /*
         .fpv-card {
             display: grid;
             grid-template-columns: 180px minmax(0, 1fr);
@@ -690,6 +693,7 @@
             opacity: 1;
             transform: translate(2px, -2px);
         }
+        */
 
         .section-title {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -752,7 +756,7 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-blue), var(--aero-cyan-bright));
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent));
             flex-shrink: 0;
         }
 
@@ -866,7 +870,7 @@
         }
 
         .project-item:hover .project-arrow {
-            background: linear-gradient(135deg, var(--accent-blue), var(--aero-cyan-bright));
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent));
             border-color: transparent;
             color: #ffffff;
             transform: rotate(45deg) scale(1.05);
@@ -892,7 +896,7 @@
         .process-track-fill {
             width: 100%;
             height: 0%;
-            background: linear-gradient(180deg, var(--accent-blue) 0%, var(--aero-cyan-bright) 100%);
+            background: linear-gradient(180deg, var(--accent-blue) 0%, var(--accent) 100%);
             box-shadow: 0 0 12px rgba(0, 180, 184, 0.55);
             transition: height 0.12s linear;
         }
@@ -928,7 +932,7 @@
 
         .process-item.lit .process-dot,
         .process-item:hover .process-dot {
-            background: linear-gradient(135deg, var(--accent-blue), var(--aero-cyan-bright));
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent));
             border-color: transparent;
             color: #ffffff;
             box-shadow: 0 0 22px rgba(20, 163, 168, 0.45);
@@ -1028,7 +1032,7 @@
         }
 
         .contact-socials a:hover {
-            color: var(--aero-cyan-bright);
+            color: var(--accent);
         }
 
         .reveal {
@@ -1076,7 +1080,7 @@
 
         .mobile-nav a:hover,
         .mobile-nav a.active {
-            color: var(--aero-cyan-bright);
+            color: var(--accent);
             transform: translateY(-2px);
         }
 
@@ -1086,6 +1090,7 @@
             }
         }
 
+        /*
         @media (max-width: 860px) {
             .fpv-card {
                 grid-template-columns: 1fr;
@@ -1099,6 +1104,7 @@
                 border-radius: 18px;
             }
         }
+        */
 
         @media (max-width: 768px) {
             body { padding-bottom: 5.5rem; }
@@ -1111,13 +1117,14 @@
             .nav-links { display: none; }
             .mobile-nav { display: flex; align-items: center; justify-content: center; }
 
-            #about { padding: 0 0 5rem 0; }
+            #about { padding: 0; }
             .hero { padding: 2.5rem 0 3.75rem 0; min-height: auto; }
             .hero h1 { font-size: 2.15rem; margin-bottom: 1.4rem; min-height: 3.6em; letter-spacing: -0.025em; }
             .hero-lead { font-size: 1.04rem; }
             .hero-actions { margin-top: 2rem; }
             .scroll-cue { display: none; }
 
+            /*
             .fpv-card {
                 padding: 1.75rem 1.4rem;
                 border-radius: 20px;
@@ -1127,6 +1134,7 @@
                 font-size: 0.96rem;
                 line-height: 1.7;
             }
+            */
 
             section { padding: 3rem 0 5rem 0; }
             .section-title { font-size: 1.12rem; margin-bottom: 2.25rem; }
@@ -1152,6 +1160,7 @@
                 width: 100%;
                 justify-content: center;
             }
+            /*
             .fpv-actions { width: 100%; }
             .fpv-cta {
                 width: 100%;
@@ -1162,6 +1171,7 @@
                 font-size: 0.8rem;
                 border-radius: 14px;
             }
+            */
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1233,12 +1243,13 @@
                         <span>Porozmawiajmy</span>
                     </a>
                 </div>
-                <a href="#fpv-section-card" class="scroll-cue" id="scroll-cue">
+                <a href="#skills" class="scroll-cue" id="scroll-cue">
                     <span class="scroll-mouse" aria-hidden="true"></span>
                     <span>Przewiń dalej</span>
                 </a>
             </div>
 
+            <!--
             <article id="fpv-section-card" class="fpv-card spotlight-card reveal">
                 <div class="fpv-logo-badge" id="fpv-logo-badge">
                     <img src="assets/ws-aero-logo.png" alt="ws.aero — Loty FPV i wideo z powietrza" width="156" height="156" loading="lazy">
@@ -1269,6 +1280,7 @@
                     </div>
                 </div>
             </article>
+            -->
         </section>
 
         <section id="skills">
